@@ -75,7 +75,7 @@ export async function takeTurn(
       author: "partner",
       text: draft.reply,
       question: draft.question,
-      options: draft.question ? draft.options.slice(0, 4) : [],
+      options: draft.question ? draft.options.filter((o) => !/^(something else|other)\b/i.test(o)).slice(0, 4) : [],
       search: trace,
     });
     await saveRevision(tx, projectId, changes, {
