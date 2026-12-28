@@ -71,6 +71,22 @@ Open http://localhost:3000. The first start downloads the two free search models
 
 Copy `.env.example` to `.env`, fill in `MODEL`, `FAST_MODEL` and the matching key, then restart. For example `anthropic:claude-opus-5-6` and `anthropic:claude-haiku-5-5`. Your messages and the passages that were found are then sent to that provider.
 
+## Search results
+
+Measured on 28 December 2026 with 36 questions, using the free models on a GitHub Codespace.
+
+| Method | Right document in the top 3 | MRR | nDCG@5 |
+|---|---|---|---|
+| By words | 61% | 0.57 | 0.58 |
+| By meaning | 100% | 0.88 | 0.88 |
+| Both, joined | 83% | 0.75 | 0.78 |
+| Joined, then reranked | 97% | 0.93 | 0.91 |
+
+- Reranking puts the right document first most often, so the app uses it.
+- Joining the lists without reranking was worse than meaning alone. Weak word matches pushed good results down, and the reranker repairs that.
+- Search by meaning found the right document in the top 3 every time, against 35 of 36 for the full method. On such a small test, one question is not a real difference.
+- No restricted passage was shown to the wrong role.
+
 ## Tests
 
 ```bash
