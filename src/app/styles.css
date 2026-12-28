@@ -113,7 +113,7 @@ kbd { font: inherit; font-weight: 700; color: var(--soft); }
 .world.flying { transition: transform 0.75s cubic-bezier(0.6, 0, 0.15, 1); }
 .leaders { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; fill: none; }
 .leaders path { stroke: var(--rule); stroke-width: 1.6; opacity: 0.4; stroke-dasharray: 1; animation: ink 0.9s ease-out both; }
-.leaders.evidence path { opacity: 0.16; }
+.leaders.plan path, .leaders.evidence path { opacity: 0.16; }
 .leaders.far path { stroke-width: 3; opacity: 0.9; }
 .leaders path.active { stroke: var(--mark); stroke-width: 4; opacity: 1; }
 .index { position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; background: var(--deep); border: 1.5px solid var(--rule); cursor: default; white-space: nowrap; }
@@ -233,7 +233,7 @@ thead th { color: var(--soft); }
 .p-notice.good { border-color: #1a7a50; }
 .p-notice.warning { border-color: #a86500; border-style: dashed; }
 .p-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
-.p-numbers div { display: flex; flex-direction: column-reverse; }
+.p-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .p-numbers dd { font-size: 1.7rem; font-weight: 640; line-height: 1.15; }
 .p-numbers dt { color: #4b647d; }
 .p-bars { display: grid; gap: 6px; }
