@@ -112,7 +112,7 @@ library/                what the app searches, and the test questions
 
 ## Limits
 
-- There is no login. "Search as" shows how permissions change the results, but anyone can choose a role. Add single sign-on before real use.
+- "Search as" shows how permissions change the results, but anyone can choose a role. Add single sign-on before real use.
 - The database runs inside the app (PGlite), so it fits one server and a small team. The SQL is normal Postgres.
 - 36 questions written by the same team as the documents are a small test. They compare methods. They do not prove quality on other documents.
 - The map shows which passages are close together. Distances between far groups mean little.
